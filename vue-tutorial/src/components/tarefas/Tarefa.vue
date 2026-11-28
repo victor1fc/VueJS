@@ -1,9 +1,9 @@
 <template>
   <div>
-    <v-list-item>
+    <v-list-item @click.stop="$emit('changeStatus', !tarefa.concluido)">
       <template>
         <v-list-item-action>
-          <v-checkbox :input-value=tarefa.concluido @change="$emit('changeStatus', $event)">
+          <v-checkbox :input-value=tarefa.concluido   @click.stop="$emit('changeStatus', !tarefa.concluido)">
 
           </v-checkbox>
         </v-list-item-action>
@@ -13,6 +13,17 @@
             {{ tarefa.titulo }}
           </div>
         </v-list-item-content>
+
+        <v-list-item-action>
+          <span>
+            <v-btn x-small color="red lighten-2" icon @click.stop="$emit('removeTask', $event)">
+              <v-icon dark>
+                mdi-trash-can
+              </v-icon>
+            </v-btn>
+          </span>
+        </v-list-item-action>
+
       </template>
     </v-list-item>
   </div>
@@ -31,7 +42,7 @@ export default {
     textClass() {
       return this.tarefa.concluido ? "text-decoration-line-through" : "text-decoration-none"
     }
-  }
+  } 
 };
 </script>
 

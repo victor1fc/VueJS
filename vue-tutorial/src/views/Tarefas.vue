@@ -18,12 +18,7 @@
       <v-list-item-group multiple active-class="">
         <div v-for="tarefa, index in tarefas" :key="index">
           <v-row align="center">
-            <Tarefa :tarefa="tarefa" @changeStatus="changeStatus(tarefa, $event)" />
-            <v-btn fab dark x-small color="secundary" @click="removeTask(tarefa)">
-              <v-icon dark>
-                mdi-minus
-              </v-icon>
-            </v-btn>
+            <Tarefa :tarefa="tarefa" @changeStatus="updateTask(tarefa, $event)" @removeTask="removeTask(tarefa)" />           
           </v-row>
         </div>
       </v-list-item-group>
@@ -32,7 +27,6 @@
 </template>
 
 <script>
-import { Tarefa } from '@/models/tarefa';
 import TarefaComponent from '@/components/tarefas/Tarefa.vue';
 import { TaskService } from '@/services/task-service';
 
@@ -56,7 +50,7 @@ export default {
   methods: {
     async getTasks(){
       try {
-        this.tarefas = await this.taskService.getAllTasks();
+        await this.updateTasks();
       } catch (error) {
         console.error("Erro ao buscar tarefas:", error);
       }
@@ -65,22 +59,41 @@ export default {
     async addTask() {
       if (!this.description.trim()) return;
       try {
-        this.taskService.createTask(this.description);  
-        this.tarefas = await this.taskService.getAllTasks();
-        
+        this.taskService.createTask(this.description);    
+        await this.updateTasks();
+
       } catch (error) {
         console.log(error);
       }
       
       this.description = "";
+    },   
+    async updateTask(tarefa, status){
+      try {           
+        await this.taskService.updateTask({
+          ...tarefa,
+          concluido: status
+        }
+        );  
+              
+        
+        await this.updateTasks();
+      } catch (error) {
+        console.error(error);
+      }
     },
-    changeStatus(tarefa, $event) {
-      tarefa.concluido = $event;
+    async removeTask(tarefa) {
+      try {
+         await this.taskService.deleteTask(tarefa.id);
+         await this.updateTasks();
+      } catch (error) {
+        console.error(error);
+      }
+     
+
     },
-    removeTask(tarefa) {
-      this.tarefas = this.tarefas.filter((tsk) => {
-        return tarefa.id !== tsk.id
-      })
+    async updateTasks(){
+       this.tarefas = await this.taskService.getAllTasks();
     }
   }
 };
