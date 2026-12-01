@@ -5,7 +5,7 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "mock-api": "json-server --watch /db/db.json --port 3000" 
+    "mock-api": "json-server --watch /db/db.json --port 3000"
   },
   "dependencies": {
     "axios": "^1.21.1",

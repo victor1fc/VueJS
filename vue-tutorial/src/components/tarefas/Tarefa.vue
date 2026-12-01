@@ -23,15 +23,22 @@
             </v-btn>
           </span>
         </v-list-item-action>
-
+        <div class="space-between">
+           <Menu  />
+        </div>
+       
       </template>
     </v-list-item>
   </div>
 </template>
 
 <script>
+import MenuComponent from '../TarefaMenu.vue';
 
 export default {
+  components: {
+    Menu: MenuComponent
+  },
   props: {
     tarefa: {
       type: Object,
@@ -42,7 +49,7 @@ export default {
     textClass() {
       return this.tarefa.concluido ? "text-decoration-line-through" : "text-decoration-none"
     }
-  } 
+  },
 };
 </script>
 
