@@ -2,7 +2,7 @@
   <div>
     <v-menu left>
       <template v-slot:activator="{ on, attrs }">
-        <v-btn color="primary" dark v-bind="attrs" v-on="on" x-small icon>
+        <v-btn @click="updateSelectedTask()" color="primary" dark v-bind="attrs" v-on="on" x-small icon>
           <v-icon dark> mdi-dots-vertical </v-icon>
         </v-btn>
       </template>
@@ -31,13 +31,21 @@ export default {
       ],
     };
   },
-  props: {
+ props: {
+  task: {
+    type: Object,
+    required: true
   },
+ },
   methods: {
     closeEditModal() {
       this.items[0].show = false;
-    },
+    },  
+    updateSelectedTask(){
+      this.$store.dispatch('updateSelectedTask', this.task);  
+    }
   },
+
 };
 </script>
 

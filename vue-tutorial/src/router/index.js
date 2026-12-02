@@ -1,6 +1,5 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import Tarefas from '../views/Tarefas.vue'
 
 Vue.use(VueRouter)
 
@@ -8,7 +7,7 @@ const routes = [
   {
     path: '/',
     name: 'Tarefas',
-    component: () => import('../views/Tarefas.vue')
+    component: () => import('../views/Tasks.vue')
   },
   {
     path: '/sobre',

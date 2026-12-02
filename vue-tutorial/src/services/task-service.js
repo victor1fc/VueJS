@@ -1,4 +1,3 @@
-import { Tarefa } from '@/models/tarefa';
 import api from "./api-service";
 
 export class TaskService {
