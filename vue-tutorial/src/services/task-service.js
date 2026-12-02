@@ -1,4 +1,5 @@
 import api from "./api-service";
+import { Task } from "@/models/task.js";
 
 export class TaskService {
     async getAllTasks() {
@@ -12,7 +13,7 @@ export class TaskService {
     }
 
     async createTask(description) {
-        const task = new Tarefa(0, description);
+        const task = new Task(0, description);
         const { data } = await api.post(`/tarefas`, task);
         return data;
     }

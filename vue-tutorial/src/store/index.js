@@ -39,12 +39,9 @@ export const store = new Vuex.Store({
       }
     },
 
-    async updateTask({ dispatch }, { task, status }) {
+    async updateTask({ dispatch }, task) {
       try {
-        await taskService.updateTask({
-          ...task,
-          concluido: status,
-        });
+        await taskService.updateTask(task);
         await dispatch("updateTasks");
       } catch (error) {
         console.log(error);

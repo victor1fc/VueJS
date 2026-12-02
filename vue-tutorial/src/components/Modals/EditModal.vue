@@ -49,8 +49,7 @@ export default {
 
   methods: {
     saveTask() {
-      this.$store.dispatch('updateTask', this.task, this.task.concluido);
-      
+      this.$store.dispatch('updateTask', this.task, this.task.concluido);      
     }
   },
 };

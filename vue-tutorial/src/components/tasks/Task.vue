@@ -1,15 +1,13 @@
 <template>
   <div>
     <v-list-item
-      @click.stop="
-        $emit('changeStatus', !task.concluido);      
-      "
+      @click.stop="updateStatus()"
     >
       <template>
         <v-list-item-action>
           <v-checkbox
             :input-value="task.concluido"
-            @click.stop="$emit('changeStatus', !task.concluido)"
+            @click.stop="updateStatus()"
           >
           </v-checkbox>
         </v-list-item-action>
@@ -59,6 +57,12 @@ export default {
         ? "text-decoration-line-through"
         : "text-decoration-none";
     },
+  },
+  methods: {
+    updateStatus() {
+      this.task.concluido = !this.task.concluido;
+      this.$emit('changeStatus');      
+    }
   },
 
 };

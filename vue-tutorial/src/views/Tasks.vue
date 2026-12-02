@@ -18,7 +18,7 @@
       <v-list-item-group multiple active-class="">
         <div v-for="task, index in $store.state.tasks" :key="index">
           <v-row align="center">
-            <Task :task="task" @changeStatus="updateTask(task, $event)" @removeTask="removeTask(task)" />           
+            <Task :task="task" @changeStatus="updateTask(task)" @removeTask="removeTask(task)" />           
           </v-row>
         </div>
       </v-list-item-group>
