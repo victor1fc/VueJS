@@ -47,9 +47,9 @@ export const store = new Vuex.Store({
         console.log(error);
       }
     },
-    async removeTask({ dispatch }, task) {
+    async removeTask({ dispatch }) {
       try {
-        await taskService.deleteTask(task.id);
+        await taskService.deleteTask(this.state.selectedTask.id);
         await dispatch("updateTasks");
       } catch (error) {
         console.log(error);
