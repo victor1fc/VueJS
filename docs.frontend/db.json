@@ -1,0 +1,7 @@
+{
+  "doctors": [
+    { "id":"asd", "name": "Doc1", "image":"https://api.dicebear.com/11.x/lorelei/svg?seed=asd" },
+    { "id":"zxc", "name": "Doc2", "image":"https://api.dicebear.com/11.x/lorelei/svg?seed=zxc" },
+    { "id":"qwe", "name": "Doc3", "image":"https://api.dicebear.com/11.x/lorelei/svg?seed=qwe" }
+]
+}
