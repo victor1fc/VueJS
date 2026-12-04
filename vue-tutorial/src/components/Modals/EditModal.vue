@@ -38,7 +38,6 @@ export default {
   },
   created () {
     this.task = {...this.$store.state.selectedTask};  
-    console.log(this.task);
     
   },
   data() {

@@ -13,15 +13,18 @@
       </v-list>
     </v-menu>
     <EditModal v-if="items[0].show" @closeEditModal="closeEditModal()" />
+    <DeleteModal v-if="items[1].show" @closeDeleteModal="closeDeleteModal()"/>
   </div>
 </template>
 
 <script>
 import EditModal from '@/components/Modals/EditModal.vue';
+import DeleteModal from './Modals/DeleteModal.vue';
 
 export default {
   components: {
     EditModal: EditModal,
+    DeleteModal: DeleteModal,
   },
   data() {
     return {
@@ -41,6 +44,9 @@ export default {
     closeEditModal() {
       this.items[0].show = false;
     },  
+    closeDeleteModal(){
+      this.items[1].show = false;
+    },
     updateSelectedTask(){
       this.$store.dispatch('updateSelectedTask', this.task);  
     }
