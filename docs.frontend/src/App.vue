@@ -3,7 +3,7 @@
     <v-navigation-drawer v-model="drawer" app>
       <v-list-item>
         <v-list-item-content>
-          <v-list-item-title class="text-h6"> Médicos </v-list-item-title>
+          <v-list-item-title class="text-h6"> Docs </v-list-item-title>
         </v-list-item-content>
       </v-list-item>
 
@@ -25,7 +25,7 @@
     <v-app-bar app>
       <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
 
-      <v-toolbar-title>Portal de Médicos</v-toolbar-title>
+      <v-toolbar-title>Portal</v-toolbar-title>
     </v-app-bar>
 
     <v-main>
