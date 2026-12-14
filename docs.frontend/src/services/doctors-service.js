@@ -4,7 +4,7 @@ import api from "./api-service";
 export class DoctorService {
   async getAllDoctors() {
     try {
-      const response = await api.get("/doctors");
+      const response = await api.get("/doctors");     
       return response;
     } catch (error) {
       console.error(error);
@@ -31,7 +31,7 @@ export class DoctorService {
   }
 
   async updateDoctor(doctor) {
-    try {
+    try {            
       const response = await api.put(`/doctors/${doctor.id}`, doctor);
       return response;
     } catch (error) {

@@ -23,20 +23,30 @@
         </template>
       </v-data-table>
     </v-card>
-    <EditModal v-if="showEditDialog" :doctor="this.selectedItem" @closeEditDialog= "closeEditDialog()" />
+    <EditModal
+      v-if="showEditDialog"
+      :doctor="this.selectedItem"
+      @closeEditDialog="closeEditDialog()"
+    />
+    <DeleteModal
+      v-if="showDeleteDialog"
+      :doctor="this.selectedItem"
+      @closeDeleteDialog="closeDeleteDialog()"
+    />
   </div>
 </template>
 
 <script >
 import { DoctorService } from "@/services/doctors-service";
 import EditModal from "./EditModal.vue";
+import DeleteModal from "./DeleteModal.vue";
 
 export default {
-  components: { EditModal },
+  components: { EditModal, DeleteModal },
   data() {
     return {
       showEditDialog: false,
-      editedIndex: -1,
+      showDeleteDialog: false,
       selectedItem: {
         id: "",
         image: "",
@@ -57,22 +67,32 @@ export default {
     };
   },
   async created() {
-    await this.doctorService.getAllDoctors().then((list) => {
-      this.doctors = list.data;
-    });
+    await this.getAllDoctors();
   },
   methods: {
+    async getAllDoctors() {
+      const response = await this.doctorService.getAllDoctors();
+      this.doctors = response.data;
+    },
     editItem(item) {
-      this.editedIndex = this.doctors.indexOf(item);
       this.selectedItem = Object.assign({}, item);
       this.showEditDialog = true;
+    },
+    deleteItem(item) {
+      this.selectedItem = Object.assign({}, item);
+      this.showDeleteDialog = true;
     },
     updateSelected(item) {
       this.selectedItem = item;
     },
-    closeEditDialog(){
-      this.showEditDialog = false;   
-    }
+    async closeEditDialog() {
+      this.showEditDialog = false;
+      await this.getAllDoctors();
+    },
+    async closeDeleteDialog() {
+      this.showDeleteDialog = false;
+      await this.getAllDoctors();
+    },
   },
 };
 </script>
